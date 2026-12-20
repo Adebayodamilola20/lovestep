@@ -1,4 +1,4 @@
-# Stephen’s Lily
+# Simphen
 
 Two-player online games you play with a friend from a link, like iMessage games, but in the browser.
 
@@ -52,5 +52,12 @@ The site is two parts:
   Set `MONGODB_URI` (a MongoDB Atlas connection string) so data survives restarts, and `CORS_ORIGIN` to the website's address.
 - **Website** (`public/`, built by `build.mjs` into `dist/`) on **Vercel**. Set `API_URL` to the Render server's address, e.g. `https://lovestep-api.onrender.com`.
 - **Movie Night** searches YouTube for full films on the server; set `YOUTUBE_API_KEY` on Render (and in an untracked `.env` locally).
+- **Calls** need a TURN relay to connect on mobile data. Create a TURN key in Cloudflare (Realtime → TURN) and set
+  `CF_TURN_KEY_ID` and `CF_TURN_KEY_TOKEN` on Render. Without them calls use STUN only and often fail between networks.
+  To prove the relay works, set `localStorage['ls.relayOnly'] = '1'` on one phone: every call then goes through it.
+- **Fresh start:** set `RESET_PROGRESS` on Render to a new value (and `RESET_KEEP` to the one username to keep) and
+  restart; it wipes scores, rooms and, with `RESET_KEEP`, every other account and all chats, once. The name lives in
+  `public/js/brand.js` (plus the title in `public/index.html`); bump `CHAPTER` in `public/js/app.js` with a reset so
+  phones forget old quiz picks and the "days together" date too.
 
 Locally, `npm run dev` serves both from one place and keeps data in `./data`.

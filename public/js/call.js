@@ -2,6 +2,7 @@
 // connection details; once connected, audio goes straight from phone to phone (WebRTC).
 import { haptic } from './fx.js';
 import { avatarHtml } from './auth.js';
+import { BRAND } from './brand.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -97,7 +98,7 @@ export class Calls {
     dlg.innerHTML = `
       <form method="dialog" class="sheet-head"><h2>Call</h2><button class="btn btn-quiet btn-icon" aria-label="Close"><i class="ph ph-x"></i></button></form>
       <div class="sheet-body"><ul>${list.map((p) => `
-        <li><button type="button" data-id="${esc(p.id)}">${avatarHtml(p, 'md')}<span><b>${esc(p.username)}</b><small>${p.online ? 'Online now' : 'Not on Stephen’s Lily right now'}</small></span><i class="ph-fill ph-phone"></i></button></li>`).join('')}</ul></div>`;
+        <li><button type="button" data-id="${esc(p.id)}">${avatarHtml(p, 'md')}<span><b>${esc(p.username)}</b><small>${p.online ? 'Online now' : `Not on ${BRAND} right now`}</small></span><i class="ph-fill ph-phone"></i></button></li>`).join('')}</ul></div>`;
     document.body.append(dlg);
     dlg.addEventListener('close', () => dlg.remove());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -112,10 +113,11 @@ export class Calls {
     this.render();
     // Ask for the microphone first, from the tap itself (browsers require that).
     if (!(await this.mic())) return;
+    this.iceP = this.fetchIce(); // ready before they answer
     const res = await new Promise((r) => this.socket.timeout(8000).emit('call:invite', { to: person.id, callId: this.call?.id }, (err, v) => r(err ? { error: 'timeout' } : v)));
     if (!this.call) return;
     if (this.call && res?.phone) this.call.phone = res.phone;
-    if (res?.error === 'offline') return this.finish(`${person.username} isn’t on Stephen’s Lily right now, so the call can’t reach them. We left them a missed call in your chat.`, false, true);
+    if (res?.error === 'offline') return this.finish(`${person.username} isn’t on ${BRAND} right now, so the call can’t reach them. We left them a missed call in your chat.`, false, true);
     if (res?.error) return this.finish(res.error === 'timeout' ? 'Couldn’t reach the server. Check your connection.' : res.error);
     this.set('ringing');
     this.tone = ringer('out');
@@ -131,6 +133,7 @@ export class Calls {
   incoming({ from, callId }) {
     if (this.call) { this.socket.emit('call:busy', { to: from.id, callId }); return; }
     this.call = { id: callId, dir: 'in', with: from, state: 'ringing', muted: false, big: true };
+    this.iceP = this.fetchIce(); // ready before you answer
     this.render();
     this.tone = ringer('in');
     this.tone.start();
@@ -142,7 +145,7 @@ export class Calls {
     this.set('connecting');
     if (!(await this.mic())) { this.emit('call:decline'); return; }
     this.emit('call:accept');
-    await this.peer(false);
+    await this.ensurePeer(false);
   }
 
   decline() { this.tone?.stop(); this.emit('call:decline'); this.finish('Declined', true); }
@@ -169,13 +172,33 @@ export class Calls {
     clearTimeout(this.call.ringTimer);
     this.tone?.stop();
     this.set('connecting');
-    await this.peer(true);
+    await this.ensurePeer(true);
+  }
+
+  // Connection settings, relay included, from the signed-in socket; older servers answer over HTTP.
+  async fetchIce() {
+    const fromSocket = await new Promise((r) => this.socket.timeout(5000).emit('call:ice', {}, (err, v) => r(err ? null : v)));
+    if (Array.isArray(fromSocket?.iceServers) && fromSocket.iceServers.length) return fromSocket.iceServers;
+    const fromHttp = await fetch(this.api + '/api/ice').then((r) => r.json()).catch(() => null);
+    return Array.isArray(fromHttp?.iceServers) ? fromHttp.iceServers : [{ urls: 'stun:stun.l.google.com:19302' }];
+  }
+
+  // One connection per call, however many messages ask for it at once. Answering and the caller's
+  // offer used to race here and build two, and the details sent to the one thrown away were lost.
+  ensurePeer(caller) {
+    return (this.peerP ??= this.peer(caller));
   }
 
   async peer(caller) {
-    const { iceServers } = await fetch(this.api + '/api/ice').then((r) => r.json()).catch(() => ({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }));
-    if (!this.call) return;
-    const pc = this.pc = new RTCPeerConnection({ iceServers });
+    const call = this.call;
+    const iceServers = await (this.iceP ??= this.fetchIce());
+    // Hung up (or a new call began) while the settings were on their way.
+    if (!this.call || this.call !== call || call.state === 'ended') return;
+    // Testing aid: localStorage 'ls.relayOnly' = '1' forces every call through the relay, which proves
+    // the relay works (two phones on the same Wi-Fi would connect without it and prove nothing).
+    let relayOnly = false;
+    try { relayOnly = localStorage.getItem('ls.relayOnly') === '1'; } catch { /* private mode */ }
+    const pc = this.pc = new RTCPeerConnection({ iceServers, ...(relayOnly ? { iceTransportPolicy: 'relay' } : {}) });
     this.call.caller = caller;
     this.local.getTracks().forEach((t) => {
       const sender = pc.addTrack(t, this.local);
@@ -205,10 +228,20 @@ export class Calls {
     this.emit('call:signal', { sdp: this.pc.localDescription });
   }
 
-  async signal(data) {
-    if (!this.pc && data?.sdp?.type === 'offer') await this.peer(false);
+  // Handled strictly one at a time, in arrival order: an answer must not overtake the offer, and a
+  // connection detail that arrives before the connection exists is kept, not dropped.
+  signal(data) {
+    this.sigChain = (this.sigChain ?? Promise.resolve()).then(() => this.handleSignal(data)).catch(() => {});
+    return this.sigChain;
+  }
+
+  async handleSignal(data) {
+    if (data?.sdp?.type === 'offer' || this.peerP) await this.ensurePeer(this.call?.dir === 'out');
     const pc = this.pc;
-    if (!pc) return;
+    if (!pc) {
+      if (data?.ice) (this.pendingIce ??= []).push(data.ice);
+      return;
+    }
     try {
       if (data.sdp) {
         await pc.setRemoteDescription(data.sdp);
@@ -273,6 +306,9 @@ export class Calls {
     this.local?.getTracks().forEach((t) => t.stop()); this.local = null;
     this.audio.srcObject = null;
     this.pendingIce = [];
+    this.peerP = null;
+    this.iceP = null;
+    this.sigChain = null;
     const was = this.call;
     was.state = 'ended'; was.reason = reason; was.big = true; was.options = options && was.dir === 'out';
     this.render();

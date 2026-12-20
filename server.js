@@ -135,11 +135,43 @@ app.get('/api/movies/search', async (req, res) => {
   try { res.json({ items: await ytSearch(q) }); } catch (e) { res.status(503).json({ error: e.message }); }
 });
 
-app.get('/api/ice', (_req, res) => {
-  const servers = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
-  if (process.env.TURN_URL) servers.push({ urls: process.env.TURN_URL.split(','), username: process.env.TURN_USER, credential: process.env.TURN_PASS });
-  res.json({ iceServers: servers });
-});
+// How two phones find each other for a call. STUN alone fails whenever either phone is behind a
+// mobile network's shared address (most mobile data), so calls also get a TURN relay when one is set:
+// Cloudflare short-lived credentials (CF_TURN_KEY_ID + CF_TURN_KEY_TOKEN), else a fixed TURN_URL.
+// Relay credentials cost money per use, so they go only to signed-in people, over the socket
+// ('call:ice'); this open address hands out STUN only, for pages still running older code.
+const STUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+let turnCache = { at: 0, servers: null };
+async function iceServers() {
+  const keyId = process.env.CF_TURN_KEY_ID, token = process.env.CF_TURN_KEY_TOKEN;
+  if (keyId && token) {
+    // Credentials last 24 hours; refresh well before that.
+    if (turnCache.servers && Date.now() - turnCache.at < 6 * 3600e3) return turnCache.servers;
+    try {
+      const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(keyId)}/credentials/generate-ice-servers`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ttl: 86400 }),
+        signal: AbortSignal.timeout(5000),
+      });
+      const body = r.ok ? await r.json() : null;
+      if (Array.isArray(body?.iceServers) && body.iceServers.length) {
+        turnCache = { at: Date.now(), servers: body.iceServers };
+        return turnCache.servers;
+      }
+      console.error('TURN credentials: Cloudflare answered', r.status);
+    } catch (e) {
+      console.error('TURN credentials:', e.message);
+    }
+    if (turnCache.servers) return turnCache.servers; // a slightly old set beats none
+  }
+  if (process.env.TURN_URL) {
+    return [...STUN, { urls: process.env.TURN_URL.split(','), username: process.env.TURN_USER, credential: process.env.TURN_PASS }];
+  }
+  return STUN;
+}
+
+app.get('/api/ice', (_req, res) => res.json({ iceServers: STUN }));
 
 // Where the page finds this server. Served here it's "same address"; the Vercel build writes its own copy.
 app.get('/config.js', (_req, res) => res.type('js').send('window.LS_API = "";'));
@@ -468,6 +500,10 @@ io.on('connection', (socket) => {
     store.save('threads', threads);
     for (const id of [from, to]) io.to('u:' + id).emit('dm', { ...msg, with: id === from ? to : from });
   };
+  // Connection settings for a call, relay included: signed-in people only (see iceServers()).
+  socket.on('call:ice', guard(async (_ = {}, cb) => {
+    cb?.({ iceServers: await iceServers() });
+  }));
   socket.on('call:invite', guard(({ to, callId } = {}, cb) => {
     if (!okPartner(to)) return cb?.({ error: 'Nobody to call' });
     if (!(online.get(to) > 0)) { missed(uid(), to); return cb?.({ error: 'offline', phone: users.phoneOf(to) }); }
@@ -568,4 +604,4 @@ await loadRooms();
 for (const room of rooms.values()) arm(room);
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Stephen’s Lily running on http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Simphen running on http://localhost:${PORT}`));

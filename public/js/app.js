@@ -16,6 +16,19 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
+// A fresh start on the server (RESET_PROGRESS) does not reach what this phone remembers: the quiz's
+// last picks and the "days together" start date. When the site begins a new chapter, those go too,
+// so nothing from before shows; your sign-in stays. Change CHAPTER only together with a reset.
+const CHAPTER = 'simphen-2026-12';
+if (store.get('ls.chapter') !== CHAPTER) {
+  try {
+    for (const k of Object.keys(localStorage)) {
+      if (k !== 'ls.session' && (k.startsWith('ls.') || k.startsWith('pr.'))) localStorage.removeItem(k);
+    }
+  } catch { /* private mode: nothing was kept anyway */ }
+  store.set('ls.chapter', CHAPTER);
+}
+
 // Signed-in sessions live on this device; the account itself lives on the server.
 let session = store.get('ls.session');
 // LS_API is empty when this server also hosts the page, or the game server's address when the page is on Vercel.
@@ -794,7 +807,7 @@ function openSettings() {
       <fieldset class="gender"><legend class="label">Gender</legend><div class="chips">${GENDERS.map(([v, l]) => `<button type="button" class="chip-g${my.gender === v ? ' on' : ''}" data-g="${v}">${l}</button>`).join('')}</div></fieldset>
       <div><label class="label" for="st-phone">Phone number (for calls without data)</label>
         <input class="field" id="st-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" value="${esc(my.phone ?? '')}">
-        <small class="hint">Only people you play with can see it. When a Stephen’s Lily call can’t connect, they get a button to ring this number over normal phone signal.</small></div>
+        <small class="hint">Only people you play with can see it. When a ${BRAND} call can’t connect, they get a button to ring this number over normal phone signal.</small></div>
       <div><label class="label" for="st-subs">Movie subtitles</label>
         <select class="field" id="st-subs">${SUBTITLES.map(([v, l]) => `<option value="${v}"${(my.subs ?? '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <small class="hint">Used in Movie Night when the film has captions. You can also switch them with the CC button while watching.</small></div>
