@@ -1,7 +1,7 @@
 // Win celebration: two cannons fire from the bottom corners, then the pieces flutter down.
 import { reduced, haptic } from './fx.js';
 
-const COLORS = ['#ef6a3a', '#9fd3ef', '#f3c94b', '#f4efe4', '#3fbf7f', '#e9577a'];
+const COLORS = ['#ff7eb6', '#8fd3ff', '#ffb3d6', '#f8f1ff', '#5aa9ff', '#e9577a'];
 
 export function celebrate({ count = 220, duration = 4200 } = {}) {
   if (reduced) return;
