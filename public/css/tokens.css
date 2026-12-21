@@ -1,20 +1,20 @@
 /* Hallmark · genre: atmospheric · macrostructure: Marquee Hero · theme: custom · enrichment: live WebGL table (Tier D, three.js) · nav: N9 edge-aligned · footer: Ft2 inline
  * vibe: "card room after midnight, felt and lamplight"
- * paper oklch(15.5% 0.03 275) · accent oklch(72% 0.17 355) pink, "them" baby blue · display + body: Geist · numerals: Geist Mono
+ * paper oklch(15.5% 0.055 350) · accent oklch(72% 0.17 355) pink, "them" baby blue · display + body: Geist · numerals: Geist Mono
  * axes: dark / grotesk-sans / warm
  */
 :root {
-  /* paper: deep night blue; accent pink, "them" baby blue (Simphen, Dec 2026) */
-  --color-paper: oklch(15.5% 0.03 275);
-  --color-paper-2: oklch(19.5% 0.035 275);
-  --color-paper-3: oklch(24% 0.04 275);
-  --color-paper-4: oklch(29% 0.04 275);
-  --color-rule: oklch(32% 0.035 275);
-  --color-scrim: oklch(8% 0.025 275 / 0.62);
+  /* paper: deep rose, so the whole page reads pink; accent pink, "them" baby blue (Simphen, Dec 2026) */
+  --color-paper: oklch(15.5% 0.055 350);
+  --color-paper-2: oklch(19.5% 0.062 350);
+  --color-paper-3: oklch(24% 0.07 350);
+  --color-paper-4: oklch(29% 0.07 350);
+  --color-rule: oklch(32% 0.062 350);
+  --color-scrim: oklch(8% 0.048 350 / 0.62);
 
   --color-ink: oklch(96% 0.012 345);
-  --color-ink-2: oklch(80% 0.02 300);
-  --color-ink-3: oklch(65% 0.025 285);
+  --color-ink-2: oklch(82% 0.03 350);
+  --color-ink-3: oklch(68% 0.04 350);
 
   /* one accent; "them" is a semantic player colour, not decoration */
   --color-accent: oklch(72% 0.17 355);
@@ -106,8 +106,8 @@
   --dur-long: 420ms;
 
   /* depth */
-  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 18px 40px -18px oklch(5% 0.05 275 / 0.9);
-  --shadow-deep: 0 40px 80px -30px oklch(4% 0.05 275 / 0.95);
+  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 18px 40px -18px oklch(5% 0.075 350 / 0.9);
+  --shadow-deep: 0 40px 80px -30px oklch(4% 0.075 350 / 0.95);
 
   /* layers */
   --z-board: 1;

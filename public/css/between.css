@@ -47,7 +47,7 @@
 .mode-card h3 { margin: 0; font: 600 var(--text-lg)/1.15 var(--font-display); letter-spacing: -0.02em; }
 .mode-art { display: grid; place-items: center; perspective: 700px; }
 .mode-foot { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); opacity: 0.85; }
-.mini-q { display: grid; gap: 10px; width: 100%; padding: var(--space-sm); border-radius: var(--radius-md); background: oklch(10% 0.025 275 / 0.85); color: var(--color-ink); transform: rotateX(14deg) rotateZ(-2deg); box-shadow: 0 16px 30px -12px oklch(4% 0.05 275 / 0.9); }
+.mini-q { display: grid; gap: 10px; width: 100%; padding: var(--space-sm); border-radius: var(--radius-md); background: oklch(10% 0.048 350 / 0.85); color: var(--color-ink); transform: rotateX(14deg) rotateZ(-2deg); box-shadow: 0 16px 30px -12px oklch(4% 0.075 350 / 0.9); }
 .mini-text { font: 600 var(--text-sm)/1.25 var(--font-display); }
 .mini-opts { display: flex; flex-wrap: wrap; gap: 6px; }
 .mini-pill { font-size: 11px; padding: 5px 10px; border-radius: var(--radius-pill); border: 1.5px dashed oklch(100% 0 0 / 0.45); transform: rotate(var(--rot)); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -196,7 +196,7 @@ dialog.sheet { width: min(28rem, calc(100vw - 24px)); padding: 0; }
 /* ---------- connection notices ---------- */
 #netbar { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: var(--z-banner); display: flex; align-items: center; gap: var(--space-xs);
   width: max-content; max-width: calc(100vw - 24px); padding: 10px 16px 10px 12px; border-radius: 20px; border: 1px solid var(--color-rule);
-  background: oklch(24% 0.04 275 / 0.94); backdrop-filter: blur(14px); box-shadow: var(--shadow-deep);
+  background: oklch(24% 0.07 350 / 0.94); backdrop-filter: blur(14px); box-shadow: var(--shadow-deep);
   transform: translate(-50%, calc(-100% - 24px)); transition: transform 360ms var(--ease-drawer); pointer-events: none; }
 #netbar.on { transform: translate(-50%, 0); }
 #netbar .ph { font-size: 22px; flex: none; }
@@ -437,7 +437,7 @@ body.net-offline #stage { pointer-events: none; filter: saturate(0.4) brightness
 .mv-note { margin: var(--space-md) 0 0; color: var(--color-ink-3); font-size: var(--text-xs); }
 .mv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-deep); }
 .mv-video, .mv-yt-player, .mv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
-.mv-tap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 6px; border: 0; cursor: pointer; background: oklch(10% 0.025 275 / 0.72); color: var(--color-ink); font: inherit; }
+.mv-tap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 6px; border: 0; cursor: pointer; background: oklch(10% 0.048 350 / 0.72); color: var(--color-ink); font: inherit; }
 .mv-tap[hidden], .mv-buffer[hidden] { display: none; }
 .mv-tap .ph-fill { font-size: 64px; color: var(--color-accent); }
 .mv-tap small { color: var(--color-ink-2); }
@@ -493,7 +493,7 @@ body.net-offline #stage { pointer-events: none; filter: saturate(0.4) brightness
 /* Movie Night, Netflix-style: the film edge to edge, controls float over it and fade */
 .mv-hero { position: relative; display: block; width: calc(100% + 2 * clamp(12px, 3vw, 24px)); margin: 0 calc(-1 * clamp(12px, 3vw, 24px)) var(--space-lg); aspect-ratio: 16 / 10; border: 0; padding: 0; overflow: hidden; background: #000; color: #fff; text-align: left; cursor: pointer; }
 .mv-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.mv-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, oklch(8% 0.025 275 / 0.6) 62%, var(--color-paper) 100%); }
+.mv-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, oklch(8% 0.048 350 / 0.6) 62%, var(--color-paper) 100%); }
 .mv-hero-copy { position: absolute; left: clamp(12px, 3vw, 24px); right: clamp(12px, 3vw, 24px); bottom: var(--space-sm); z-index: 1; display: grid; gap: 6px; }
 .mv-hero-copy small { color: oklch(100% 0 0 / 0.75); font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; }
 .mv-hero-copy b { font: 750 clamp(22px, 6vw, 40px)/1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
@@ -528,7 +528,7 @@ body.net-offline #stage { pointer-events: none; filter: saturate(0.4) brightness
 .mv-o.big { width: 72px; height: 72px; font-size: 54px; }
 .mv-o.sm { width: 40px; height: 40px; font-size: 22px; }
 .mv-o.on { color: var(--color-accent); }
-.mv-status { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 6px; padding: var(--space-md); background: oklch(5% 0.025 275 / 0.7); color: #fff; text-align: center; }
+.mv-status { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 6px; padding: var(--space-md); background: oklch(5% 0.048 350 / 0.7); color: #fff; text-align: center; }
 .mv-status[hidden] { display: none; }
 .mv-status small { color: oklch(100% 0 0 / 0.75); max-width: 24rem; }
 .mv-status .spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid oklch(100% 0 0 / 0.25); border-top-color: #fff; animation: spin 800ms linear infinite; }
