@@ -3,7 +3,7 @@ import { Chat } from './chat.js';
 import { Calls } from './call.js';
 import { tilt, haptic, reduced } from './fx.js';
 import { celebrate } from './confetti.js';
-import { LOGO, BRAND } from './brand.js';
+import { LOGO, BRAND, mountHearts } from './brand.js';
 import { showHub, showMode, showCollection, remember } from './between-pages.js';
 import { MODES } from '/shared/packs.js';
 import { showAuth, avatarHtml, seen, pickPhoto, GENDERS } from './auth.js';
@@ -15,6 +15,8 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
+
+mountHearts();
 
 // A fresh start on the server (RESET_PROGRESS) does not reach what this phone remembers: the quiz's
 // last picks and the "days together" start date. When the site begins a new chapter, those go too,

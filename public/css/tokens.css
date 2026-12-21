@@ -1,30 +1,31 @@
 /* Hallmark · genre: atmospheric · macrostructure: Marquee Hero · theme: custom · enrichment: live WebGL table (Tier D, three.js) · nav: N9 edge-aligned · footer: Ft2 inline
  * vibe: "card room after midnight, felt and lamplight"
  * paper oklch(15.5% 0.055 350) · accent oklch(72% 0.17 355) pink, "them" baby blue · display + body: Geist · numerals: Geist Mono
- * axes: dark / grotesk-sans / warm
+ * axes: light / grotesk-sans / warm
  */
 :root {
-  /* paper: deep rose, so the whole page reads pink; accent pink, "them" baby blue (Simphen, Dec 2026) */
-  --color-paper: oklch(15.5% 0.055 350);
-  --color-paper-2: oklch(19.5% 0.062 350);
-  --color-paper-3: oklch(24% 0.07 350);
-  --color-paper-4: oklch(29% 0.07 350);
-  --color-rule: oklch(32% 0.062 350);
-  --color-scrim: oklch(8% 0.048 350 / 0.62);
+  /* paper: soft pink-white with faded hearts drifting behind (Simphen, Dec 2026);
+     ink a deep plum; accent pink; "them" blue */
+  --color-paper: oklch(97.6% 0.012 350);
+  --color-paper-2: oklch(99.2% 0.006 350);
+  --color-paper-3: oklch(94.5% 0.022 350);
+  --color-paper-4: oklch(91% 0.03 350);
+  --color-rule: oklch(88% 0.03 350);
+  --color-scrim: oklch(25% 0.05 350 / 0.42);
 
-  --color-ink: oklch(96% 0.012 345);
-  --color-ink-2: oklch(82% 0.03 350);
-  --color-ink-3: oklch(68% 0.04 350);
+  --color-ink: oklch(25% 0.06 350);
+  --color-ink-2: oklch(42% 0.055 350);
+  --color-ink-3: oklch(56% 0.045 350);
 
   /* one accent; "them" is a semantic player colour, not decoration */
-  --color-accent: oklch(72% 0.17 355);
-  --color-accent-hi: oklch(78% 0.15 355);
-  --color-accent-ink: oklch(18% 0.05 355);
+  --color-accent: oklch(66% 0.19 355);
+  --color-accent-hi: oklch(71% 0.18 355);
+  --color-accent-ink: oklch(99% 0.008 350);
   --color-you: var(--color-accent);
-  --color-them: oklch(80% 0.1 230);
-  --color-focus: oklch(86% 0.1 230);
-  --color-ok: oklch(78% 0.13 155);
-  --color-danger: oklch(66% 0.19 25);
+  --color-them: oklch(62% 0.14 240);
+  --color-focus: oklch(62% 0.14 240);
+  --color-ok: oklch(56% 0.14 155);
+  --color-danger: oklch(56% 0.2 25);
 
   /* materials */
   --color-felt: oklch(44% 0.095 158);
@@ -61,8 +62,8 @@
   --tone-gold-ink: oklch(92% 0.11 92);
   --tone-rose: oklch(36% 0.08 355);
   --tone-rose-ink: oklch(88% 0.08 350);
-  --color-match: oklch(80% 0.13 150);
-  --color-miss: oklch(72% 0.15 35);
+  --color-match: oklch(56% 0.14 150);
+  --color-miss: oklch(58% 0.17 30);
 
   /* type */
   --font-display: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -106,8 +107,8 @@
   --dur-long: 420ms;
 
   /* depth */
-  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 18px 40px -18px oklch(5% 0.075 350 / 0.9);
-  --shadow-deep: 0 40px 80px -30px oklch(4% 0.075 350 / 0.95);
+  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.6) inset, 0 18px 40px -20px oklch(45% 0.12 350 / 0.35);
+  --shadow-deep: 0 40px 80px -30px oklch(40% 0.12 350 / 0.45);
 
   /* layers */
   --z-board: 1;

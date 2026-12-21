@@ -6,8 +6,8 @@ html, body { margin: 0; overflow-x: clip; }
 body {
   min-height: 100dvh;
   background:
-    radial-gradient(90vw 70vh at 80% -10%, oklch(72% 0.17 355 / 0.30), transparent 70%),
-    radial-gradient(70vw 60vh at -10% 110%, oklch(70% 0.12 230 / 0.12), transparent 70%),
+    radial-gradient(90vw 70vh at 80% -10%, oklch(86% 0.08 355 / 0.55), transparent 70%),
+    radial-gradient(70vw 60vh at -10% 110%, oklch(90% 0.05 230 / 0.6), transparent 70%),
     var(--color-paper);
   background-attachment: fixed;
   color: var(--color-ink);
@@ -64,7 +64,7 @@ a { color: inherit; }
 
 .nav-actions { display: flex; align-items: center; gap: var(--space-2xs); }
 .code-form { display: flex; gap: 6px; }
-.code-form .field { width: 8.5rem; min-height: 44px; border-radius: var(--radius-pill); font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; padding: 0 var(--space-sm); background: oklch(19.5% 0.062 350 / 0.7); backdrop-filter: blur(10px); }
+.code-form .field { width: 8.5rem; min-height: 44px; border-radius: var(--radius-pill); font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; padding: 0 var(--space-sm); background: oklch(99.4% 0.006 350 / 0.85); border: 1px solid var(--color-rule); backdrop-filter: blur(10px); }
 .code-form .field::placeholder { letter-spacing: 0; text-transform: none; font-family: var(--font-body); }
 @media (max-width: 520px) { .code-form .field { width: 6.5rem; } .name-chip span { display: none; } }
 
@@ -174,7 +174,7 @@ a { color: inherit; }
 /* sent flash over the board */
 .flash { position: absolute; left: 50%; top: 42%; z-index: var(--z-hud); pointer-events: none; transform: translate(-50%, -50%);
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-pill);
-  background: oklch(24% 0.07 350 / 0.86); backdrop-filter: blur(12px); font-weight: 600; box-shadow: var(--shadow-deep);
+  background: oklch(99.4% 0.006 350 / 0.92); backdrop-filter: blur(12px); font-weight: 600; box-shadow: var(--shadow-deep);
   animation: flash 1300ms var(--ease-out) forwards; }
 .flash .ph-fill { color: var(--color-ok); }
 @keyframes flash {
@@ -253,7 +253,7 @@ a { color: inherit; }
   position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: var(--z-banner);
   width: min(420px, calc(100vw - 24px)); display: flex; align-items: center; gap: var(--space-xs);
   padding: var(--space-xs) var(--space-sm); border-radius: 22px; border: 1px solid var(--color-rule);
-  background: oklch(24% 0.07 350 / 0.9); backdrop-filter: blur(16px); box-shadow: var(--shadow-deep);
+  background: oklch(99.4% 0.006 350 / 0.92); backdrop-filter: blur(16px); box-shadow: var(--shadow-deep);
   transform: translate(-50%, calc(-100% - 24px)); transition: transform 360ms var(--ease-drawer); text-align: left;
 }
 .banner.on { transform: translate(-50%, 0); }
@@ -294,7 +294,7 @@ dialog::backdrop { background: var(--color-scrim); backdrop-filter: blur(6px); }
 /* win card over the board, under the confetti */
 .wincard { position: absolute; left: 50%; top: 40%; z-index: var(--z-hud); pointer-events: none; display: grid; justify-items: center; gap: 6px;
   padding: var(--space-md) var(--space-xl); border-radius: var(--radius-lg); text-align: center;
-  background: oklch(24% 0.07 350 / 0.9); backdrop-filter: blur(14px); border: 1px solid var(--color-rule); box-shadow: var(--shadow-deep);
+  background: oklch(99.4% 0.006 350 / 0.92); backdrop-filter: blur(14px); border: 1px solid var(--color-rule); box-shadow: var(--shadow-deep);
   transform: translate(-50%, -50%); animation: wincard 2600ms var(--ease-out) forwards; }
 .wincard .ph-fill { font-size: 40px; color: var(--color-focus); }
 .wincard strong { font: 720 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.04em; color: var(--color-accent); white-space: nowrap; }
@@ -316,7 +316,7 @@ dialog::backdrop { background: var(--color-scrim); backdrop-filter: blur(6px); }
 .ls-love.ls-joined { margin-right: 0; }
 .ls-step { position: relative; color: var(--color-ink); }
 .ls-step svg { position: absolute; left: 2%; right: -2%; bottom: -7px; width: 100%; height: 7px; overflow: visible; }
-.ls-step path { fill: none; stroke: oklch(84% 0.1 230); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 80; stroke-dashoffset: 0; }
+.ls-step path { fill: none; stroke: oklch(68% 0.13 235); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 80; stroke-dashoffset: 0; }
 @media (hover: hover) and (pointer: fine) {
   .wordmark:hover .ls-icon { transform: rotate(4deg) scale(1.08); }
   .wordmark:hover .ls-step path { animation: ls-draw 600ms var(--ease-out); }
@@ -359,7 +359,7 @@ body.chat-open .call-fab { display: none; }
 
 .call { position: fixed; z-index: 2000; }
 .call[hidden] { display: none !important; } /* must beat .call.big, or an invisible call screen swallows every tap */
-.call.big { inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 20%, oklch(26% 0.075 350), oklch(10% 0.048 350)); animation: callin 260ms var(--ease-out); }
+.call.big { --color-ink: oklch(97% 0.012 345); --color-ink-2: oklch(84% 0.03 350); --color-ink-3: oklch(70% 0.04 350); --color-paper-3: oklch(30% 0.07 350); --color-rule: oklch(36% 0.06 350); inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 20%, oklch(26% 0.075 350), oklch(10% 0.048 350)); animation: callin 260ms var(--ease-out); }
 @keyframes callin { from { opacity: 0; transform: scale(0.98); } }
 .call-card { position: relative; width: min(100%, 420px); min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; padding: calc(64px + env(safe-area-inset-top)) 24px calc(48px + env(safe-area-inset-bottom)); }
 .call-min { position: absolute; top: calc(16px + env(safe-area-inset-top)); left: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: oklch(100% 0 0 / 0.1); color: #fff; font-size: 22px; display: grid; place-items: center; cursor: pointer; }
@@ -392,3 +392,15 @@ a.call-btn { text-decoration: none; }
 .bubble.call-note small { color: var(--color-ink-3); font-size: var(--text-xs); }
 .bubble.call-note button { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: var(--radius-pill); border: 0; background: var(--color-ok); color: var(--color-paper); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; }
 .st-ended .call-state { max-width: 22rem; font: 600 var(--text-md)/1.4 var(--font-body); }
+
+/* ---------- faded hearts drifting behind every page (brand.js mountHearts) ---------- */
+.hearts { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hearts svg { position: absolute; bottom: -120px; opacity: var(--o); animation: heart-drift var(--d) linear var(--delay) infinite; will-change: transform; }
+@keyframes heart-drift {
+  from { transform: translateY(0) rotate(var(--r0)); }
+  to { transform: translateY(calc(-100dvh - 160px)) rotate(var(--r1)); }
+}
+#app { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hearts svg { animation: none; bottom: auto; top: var(--y); transform: rotate(var(--r0)); }
+}
